@@ -8,7 +8,7 @@ A token launch radar. It ranks the DeFi protocols in a sealed DefiLlama snapshot
 
 **One engine, read by the judge.** The whole model lives in `dashboard/_engine.js`, named so it sorts first in the dossier. `main.ts` runs it to write `board.json`, and the page runs it again in the browser and checks that every row matches.
 
-**Value model (`fit-v7`).** `implied = core × (momentum × runway)^w × class`
+**Value model (`fit-v9`; the model and every board row are unchanged since fit-v7).** `implied = core × (momentum × runway)^w × class`
 
 The 92 comps (one per trading token) are sorted by when DefiLlama began tracking them, then split:
 - **Train:** the oldest 61. Within train, the oldest 40 are the fit set and the next 21 are the validation fold.
@@ -26,6 +26,7 @@ Every choice reads train only: the terms, their ridge penalties and the prior we
 | + days tracked | 1.83 | 1.33 | 2.33 | kept |
 | × (momentum × runway)^1 | 1.83 | 1.32 | 2.45 | shipped |
 
+- **Robust fit, tested and not kept (fit-v9).** A Huber-weighted core lowers the shipped leave-one-out miss (1.814 against 1.825) but raises the validation miss (1.326 against 1.321), so it fails the same both-folds rule and ridge stays.
 - **Core.** A term is kept only if it lowers both the leave-one-out miss and the validation miss. Size and days tracked survive. Days tracked passes leave-one-out by a hair, and the test does not agree with that choice.
 - **Growth and runway.** The brief asks the value to carry them, so they stay in. Their weight w is chosen from a strictly positive grid {0.25, 0.5, 0.75, 1} on the validation fold alone, which picked 1.
 - **What ships.** The last row is the shipped model. Its newest-token median miss is ×3.15, against ×4.64 for a flat multiple. Its ln-RMSE there is 2.45, worse than size alone at 2.30. The tables show this. Earlier versions reported this test split, so it isn't pristine, but no choice reads it.
@@ -55,18 +56,12 @@ Each row has seven dated steps, each with its cost and time:
 4. Basis trading, derivatives and payments each have their own steps.
 5. A protocol whose 7-day TVL is already below the plan's own −10% exit trigger is never FARM.
 
-The default deposit is $2,500. At 90 days **no plan clears its costs**, so the cover lists the closest to break-even and writes the closest one out. At 180 days three are marginal.
+The default deposit is $2,500. At 90 days **no plan clears its costs**; the cover names the best net plan and one click sorts the board by net, which is how shot 2 is taken. At 180 days three are marginal.
 
 **Assumptions the snapshot cannot test.** The Model & tests tab shows how many of the 198 verdicts flip when each assumption is halved or doubled: the parent factor 0.35, the launch float 0.3, the farmer share 7.5% and the 180-day season. Most flip none; the most any flips is 2.
 
-**Dashboard.** Four screenshots, each 210–250 KB:
-1. **Cover, 1280×1280.** It holds:
-   - six KPIs for the shipped model;
-   - self-check chips: table = board.json (re-run in the browser), ranks in order, ledger 758/758, watchlist 40/40, and the sha256 of main.ts and board.json;
-   - both term-by-term tables;
-   - the 758-protocol ledger;
-   - the best (or closest) plans;
-   - one plan written out.
+**Dashboard.** Four screenshots, each a 64-colour palette PNG (60–125 KB, sharp text), for a dossier of about 0.53 MB:
+1. **Cover, 1440×1000.** The stated implied-value formula with its fitted numbers; six KPIs for the shipped model; self-check chips (table = board.json re-run in the browser, ranks in order, ledger 758/758, watchlist 40/40, sha256 of main.ts and board.json); the 758-protocol ledger with the reasons for everything off the board; the farm-verdict line; then the ranked board itself, 11 rows with every column.
 2. **Detail.** The board sorted by net, with the first row's value build-up and plan.
 3. **Filtered view.** Solana at a 180-day horizon.
 4. **Model & tests.** The formula, both tables, a calibration scatter (held-out predicted against actual) and the Assumptions card.
@@ -79,7 +74,7 @@ The board is sortable and filterable. Deposit, drop share and horizon re-run the
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input /path/to/snapshot.json
 # then open out/dashboard/index.html
 # checks: tools/build.sh /path/to/snapshot.json (two runs byte-identical + the gate's seven rows)
-# screenshots: PLAYWRIGHT=<playwright package dir> node tools/shoot.mjs out
+# screenshots: PLAYWRIGHT=<playwright package dir> [CHROME=<browser>] node tools/shoot.mjs out (needs python3 with Pillow for tools/quantize.py)
 ```
 
 ---
