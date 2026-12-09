@@ -122,7 +122,7 @@ function fitCore(tr, terms, lam, s, ua) {
   terms.forEach(function (t) { cols = cols.concat(TERMS[t][1](tr, s, ua)); });
   function row(x) { return [1, Math.log(Math.max(1, x.tvl)) - centre].concat(cols.map(function (f) { return f(x); })); }
   var X = tr.map(row), y = tr.map(lnTarget), fit = ridge(X, y, [1e-9, 1e-9].concat(cols.map(function () { return lam; }))), w = fit.w;
-  return { centre: centre, a: w[0], b: w[1], predict: function (x) { return dot(w, row(x)); }, rest: function (x) { return dot(w.slice(2), row(x).slice(2)); },
+  return { centre: centre, a: w[0], b: w[1], c: w.slice(2), predict: function (x) { return dot(w, row(x)); }, rest: function (x) { return dot(w.slice(2), row(x).slice(2)); },
     loo: X.map(function (x, i) { return y[i] - (y[i] - dot(w, x)) / (1 - fit.h[i]); }) }; // exact LOO prediction
 }
 /** The fit with its penalty chosen by exact leave-one-out on tr. */
@@ -326,7 +326,7 @@ function run(s) {
     model: K.MODEL, as_of: s.as_of, source: s.source, floor_usd: s.floor_usd, constants: Object.assign({}, K), rows: rows,
     counts: { protocols: s.protocols.length, live: s.protocols.filter(hasToken).length, comps: cal.comps.length, tokenless: b.priced.length, board: rows.length, watch: s.watchlist.length,
       watch_covered: rows.filter(function (r) { return b.watch[r.slug]; }).length, set_aside: b.aside.length },
-    fit: { a: r4(core.a), b: r4(core.b), centre_tvl: Math.round(Math.exp(core.centre)), band: cal.band, w: cal.w, unknown_age_days: cal.unknownAge, terms: cal.terms },
+    fit: { a: r4(core.a), b: r4(core.b), coef: core.c.map(r4), centre_tvl: Math.round(Math.exp(core.centre)), band: cal.band, w: cal.w, unknown_age_days: cal.unknownAge, terms: cal.terms },
     test: cal.test, odds_test: f.odds.test,
     set_aside: b.aside.map(function (x) { return { slug: x.p.slug, name: x.p.name, category: x.p.category, tvl_usd: x.p.tvl_usd, change_7d: x.p.change_7d, reason: ruleFailure(x.p), implied_value_usd: x.v.implied }; }),
   };

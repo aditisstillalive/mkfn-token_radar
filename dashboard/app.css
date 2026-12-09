@@ -38,7 +38,8 @@ h3{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3
 .led{display:flex;height:12px;border-radius:3px;overflow:hidden;gap:1px;margin-bottom:6px}
 .cd{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 7px 1px 0}
 .filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
-.filters input,.filters select{background:var(--panel);border:1px solid var(--l2);border-radius:6px;padding:5px 8px;max-width:160px}
+.filters input,.filters select{background:var(--panel);border:1px solid var(--l2);border-radius:6px;padding:5px 8px;max-width:200px}
+#q{width:232px;max-width:none}
 .chip{background:var(--panel);border:1px solid var(--l2);border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink-2)}
 .chip[aria-pressed="true"]{border-color:var(--sig);color:var(--ink)}
 .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
@@ -72,7 +73,7 @@ em{display:block;font:10px var(--mono);font-style:normal}
 .rg u{position:absolute;top:-2px;width:2px;height:9px;background:var(--sig)}
 .detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
 .detail h2{margin:0;font-size:20px}
-.close{float:right;background:none;border:1px solid var(--l2);border-radius:6px}
+.close{float:right;cursor:pointer;background:none;border:1px solid var(--l2);border-radius:6px}
 .big{display:flex;gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}
 .big b{font-size:11px;color:var(--ink-3);text-transform:uppercase;font-weight:400}
 .big .v{font:700 26px var(--mono);color:var(--sig)}

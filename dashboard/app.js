@@ -78,12 +78,13 @@ const tests = () => `<div><h3>Value: ln-RMSE held out</h3>${steps(T.steps, ['loo
   <div><h3>Token odds: Brier held out</h3>${steps(O.steps, ['cv', 'val', 'test'], [O.folds + '-fold ' + O.split.train, 'Walk-fwd ' + O.split.val, 'Newest ' + O.split.test], 3)}
   <p class="note">${O.n} protocols, ${O.with_token} with a token. Kept if CV and walk-forward both fall; the newest (since ${O.split.test_from}) never choose.</p></div>`;
 
+const FORM = { 'days tracked': 'ln(1 + days/365)', '7d change': 'ln momentum' }, terms = (F) => F.terms.map((t, i) => FORM[t] && F.coef.length === F.terms.length ? ` ${F.coef[i] < 0 ? '−' : '+'} ${Math.abs(F.coef[i]).toFixed(3)} × ${FORM[t]}` : ' + ' + t).join('');
 // ---- cover: the stated formula, where every protocol went, and the farm verdicts in one line each
 function cover() {
   const L = ledger(), F = R.fit, K = R.constants, why = {}, t = R.rows.slice().sort((a, b) => b.plan.net - a.plan.net)[0];
   R.set_aside.forEach((r) => { const k = r.reason.replace(/^category /, ''); why[k] = (why[k] || 0) + 1; });
-  return `<div class="lead"><b>Implied value</b>, the value if a token launches = <b>core</b> × (1 + 7d TVL change)<sup>${F.w}</sup> × <b>runway</b>(days with no token)<sup>${F.w}</sup> × class.
-    Core: ln mcap = ${F.a.toFixed(2)} + ${F.b.toFixed(3)} × (ln TVL − ln ${money(F.centre_tvl)})${F.terms.map((x) => ' + ' + x).join('')}, fitted on ${C.comps} trading tokens. Runway = ${K.RUNWAY_FLOOR} + ${K.RUNWAY_RANGE}(1 − e<sup>−days/${K.RUNWAY_TAU}</sup>).
+  return `<div class="lead"><b>Implied value</b>, the value if a token launches = <b>core</b> × momentum<sup>${F.w}</sup> × <b>runway</b><sup>${F.w}</sup> × class, momentum = 1 + 7d TVL change clamped to ${K.GROWTH_FLOOR}%…+${K.GROWTH_CAP}%.
+    Core: ln mcap = ${F.a.toFixed(2)} + ${F.b.toFixed(3)} × (ln TVL − ln ${money(F.centre_tvl)})${terms(F)}, days = days tracked (unknown: ${F.unknown_age_days}), ridge on ${C.comps} trading tokens. Runway = ${K.RUNWAY_FLOOR} + ${K.RUNWAY_RANGE}(1 − e<sup>−days/${K.RUNWAY_TAU}</sup>).
     The board ranks by implied value; expected = implied × token odds. Every input is the snapshot's TVL, 7-day change and listing date: no value is typed in by name.</div>
     <div class="cover"><div><div class="led">${L.map((g) => `<span style="flex:${g[1]};background:${g[2]}"></span>`).join('')}</div>
     <div class="lg">${L.map((g) => `<span><i class="cd" style="background:${g[2]}"></i>${g[0]} <b>${g[1]}</b></span>`).join('')}<span>= all ${C.protocols} ≥ $5M</span></div></div>
@@ -183,11 +184,11 @@ function scatter() {
 }
 function model() {
   const K = R.constants, F = R.fit, A = { PARENTED: 'parent class factor', LAUNCH_FLOAT: 'float at launch', AIRDROP_SHARE: 'supply to farmers', SEASON_DAYS: 'season, days' };
-  app.innerHTML = `<div class="formula">implied = core × (momentum × runway)^${F.w} × class<br>core: ln mcap = ${F.a.toFixed(2)} + ${F.b.toFixed(3)} × (ln TVL − ln ${money(F.centre_tvl)})${F.terms.map((t) => ' + ' + t).join('')}, ridge on ${C.comps} trading tokens<br>
+  app.innerHTML = `<div class="formula">implied = core × (momentum × runway)^${F.w} × class<br>core: ln mcap = ${F.a.toFixed(2)} + ${F.b.toFixed(3)} × (ln TVL − ln ${money(F.centre_tvl)})${terms(F)}, ridge on ${C.comps} trading tokens<br>
     momentum = 1 + clamp(7d, ${K.GROWTH_FLOOR}%, +${K.GROWTH_CAP}%) · runway = ${K.RUNWAY_FLOOR} + ${K.RUNWAY_RANGE}(1 − e^(−days/${K.RUNWAY_TAU})), unknown age ${F.unknown_age_days} d<br>
     bands: shipped leave-one-out misses, P10 ×${F.band[0]} · P25 ×${F.band[1]} · P75 ×${F.band[2]} · P90 ×${F.band[3]}<br>
     token odds P(t) = logistic(${O.kept.join(', ') || 'base rate'}) · launch within H days h = (P(t+H) − P(t)) / (1 − P(t))<br>
-    drop = implied / ${K.LAUNCH_FLOAT} float × ${K.AIRDROP_SHARE} to farmers × H/${K.SEASON_DAYS} d × deposit / TVL · farm if h × drop > 1.5 × costs and 7d > ${K.EXIT_7D}%</div>
+    drop = implied / ${K.LAUNCH_FLOAT} float × ${K.AIRDROP_SHARE} to farmers × H/${K.SEASON_DAYS} d × deposit / TVL · farm if h × drop > 1.5 × costs and 7d >= ${K.EXIT_7D}%</div>
     <div class="cols m">${tests()}<div><h3>Calibration: ${T.split.train} train (leave-one-out) · <span class="pos">${T.split.test} newest</span></h3>${scatter()}</div>
     <div><h3>Assumptions no snapshot can test</h3>${table([['Assumption'], ['Value', 'r'], ['Verdicts flip at ½×', 'r'], ['at 2×', 'r']], R.assumptions.map((a) => `<tr>${cell(A[a.key])}${cell(a.value, 'r num')}${cell(a.half, 'r num')}${cell(a.double, 'r num')}</tr>`))}
     <p class="note">Of ${C.board} farm verdicts at the default plan. Parent is inferred (the snapshot has no parent field): a protocol at or above the floor that the watchlist leaves out.</p></div></div>`;

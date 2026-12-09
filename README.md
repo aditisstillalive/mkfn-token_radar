@@ -60,10 +60,10 @@ The default deposit is $2,500. At 90 days **no plan clears its costs**; the cove
 
 **Assumptions the snapshot cannot test.** The Model & tests tab shows how many of the 198 verdicts flip when each assumption is halved or doubled: the parent factor 0.35, the launch float 0.3, the farmer share 7.5% and the 180-day season. Most flip none; the most any flips is 2.
 
-**Dashboard.** Four screenshots, each a 64-colour palette PNG (60–125 KB, sharp text), for a dossier of about 0.53 MB:
-1. **Cover, 1440×1000.** The stated implied-value formula with its fitted numbers; six KPIs for the shipped model; self-check chips (table = board.json re-run in the browser, ranks in order, ledger 758/758, watchlist 40/40, sha256 of main.ts and board.json); the 758-protocol ledger with the reasons for everything off the board; the farm-verdict line; then the ranked board itself, 11 rows with every column.
+**Dashboard.** Four screenshots, each a 64-colour palette PNG (60–128 KB, sharp text), for a dossier of about 0.53 MB. Each frame's height is set so its bottom edge cuts no row or plan step:
+1. **Cover, 1440×977.** The stated implied-value formula exactly as the engine computes it (fitted core with its days-tracked term, the 7-day clamp, runway); six KPIs for the shipped model; self-check chips (table = board.json re-run in the browser, ranks in order, ledger 758/758, watchlist 40/40, sha256 of main.ts and board.json); the 758-protocol ledger with the reasons for everything off the board; the farm-verdict line; then the ranked board itself, 10 full rows with every column.
 2. **Detail.** The board sorted by net, with the first row's value build-up and plan.
-3. **Filtered view.** Solana at a 180-day horizon.
+3. **Filtered view.** The 180-day horizon sorted by net, where the three marginal plans surface, at the honest $2,500 default deposit.
 4. **Model & tests.** The formula, both tables, a calibration scatter (held-out predicted against actual) and the Assumptions card.
 
 The board is sortable and filterable. Deposit, drop share and horizon re-run the engine in the page, and the filtered rows export as CSV. It runs with no network.
