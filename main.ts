@@ -7,7 +7,7 @@
 //   board.json     the ranked rows the gate reads
 //   data.js        the snapshot and the engine's full result (tests, fit, set-aside, comps), for the page
 //   dashboard/     the static page (copied)
-//   screenshots/   the 3-4 captures (copied)
+//   screenshots/   the three captures (copied)
 //   dossier.json   written last with the vendored buildDossier, as the scorer rebuilds it
 // Output is a pure function of the snapshot: both runs write the same bytes.
 //

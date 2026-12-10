@@ -1,4 +1,4 @@
-:root{--bg:#0b1016;--panel:#111822;--p2:#16202c;--line:#223040;--l2:#2c3d51;--ink:#e6edf3;--ink-2:#a9b6c4;--ink-3:#6f8194;--sig:#3ddc97;--sig-dim:#1d6b4c;--amber:#f5b84b;--red:#f0706a;--blue:#6cb2ff;--violet:#b59cff;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{--bg:#0b1016;--panel:#111822;--p2:#16202c;--line:#223040;--l2:#2c3d51;--ink:#e6edf3;--ink-2:#a9b6c4;--ink-3:#6f8194;--sig:#3ddc97;--sig-dim:#1d6b4c;--amber:#f5b84b;--red:#f0706a;--blue:#6cb2ff;--violet:#b59cff;--line-2:#2c3d51;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif}
 button,select,input{font:inherit;color:inherit}
@@ -25,24 +25,23 @@ button,select,input{font:inherit;color:inherit}
 .chips .ok{color:var(--sig);border-color:var(--sig-dim)}
 #app{padding:16px 24px 32px}
 h3{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);margin:14px 0 6px}
-.lead{font-size:13px;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--sig);border-radius:6px;padding:7px 12px;margin-bottom:10px}
-.lead b{color:var(--ink)}
-.cover{display:grid;grid-template-columns:5fr 4fr 4fr;gap:16px;margin-bottom:10px;align-items:start}
-.cover .sub b{color:var(--ink-2)}
+.cover{display:grid;grid-template-columns:5fr 5fr 4fr;gap:14px;margin-bottom:10px}
+.cover h3{margin-top:0}
+.c2{grid-template-columns:2fr 3fr}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:start}
 .cols.m{margin-top:12px}
 .note{font-size:11px;margin:4px 0 0}
 .sub{font-size:12px}
-.lg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px}
-.lg b{font:600 12px var(--mono)}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12px}
+.lg b{float:right;font:600 12px var(--mono)}
 .led{display:flex;height:12px;border-radius:3px;overflow:hidden;gap:1px;margin-bottom:6px}
 .cd{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 7px 1px 0}
 .filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
-.filters input,.filters select{background:var(--panel);border:1px solid var(--l2);border-radius:6px;padding:5px 8px;max-width:200px}
-#q{width:232px;max-width:none}
+.filters input,.filters select{background:var(--panel);border:1px solid var(--l2);border-radius:6px;padding:5px 8px;max-width:160px}
 .chip{background:var(--panel);border:1px solid var(--l2);border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink-2)}
 .chip[aria-pressed="true"]{border-color:var(--sig);color:var(--ink)}
 .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.reset{background:none;border:0;color:var(--blue);cursor:pointer}
 .ctl{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink-3)}
 .count{margin-left:auto;color:var(--ink-3);font-size:12px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:16px;align-items:start}
@@ -73,7 +72,7 @@ em{display:block;font:10px var(--mono);font-style:normal}
 .rg u{position:absolute;top:-2px;width:2px;height:9px;background:var(--sig)}
 .detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
 .detail h2{margin:0;font-size:20px}
-.close{float:right;cursor:pointer;background:none;border:1px solid var(--l2);border-radius:6px}
+.close{float:right;background:none;border:1px solid var(--l2);border-radius:6px}
 .big{display:flex;gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}
 .big b{font-size:11px;color:var(--ink-3);text-transform:uppercase;font-weight:400}
 .big .v{font:700 26px var(--mono);color:var(--sig)}
@@ -91,6 +90,7 @@ ol.steps li{padding:3px 0;border-bottom:1px dashed var(--line)}
 .c{color:var(--amber)}
 .t{color:var(--blue)}
 .formula{font:13px/1.7 var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px}
+.prose{color:var(--ink-2);max-width:1000px}
 .sc{width:100%;max-width:400px;font:10px var(--mono);fill:var(--ink-3)}
 .sc line{stroke:var(--line)}
 .sc .id{stroke:var(--ink-2)}
@@ -99,7 +99,7 @@ ol.steps li{padding:3px 0;border-bottom:1px dashed var(--line)}
 .sc .t{fill:var(--sig)}
 .empty{padding:40px;text-align:center;color:var(--ink-3)}
 @media (max-width:1300px){.x2{display:none}}
-@media (max-width:1100px){.split,.cols{grid-template-columns:1fr}.cover{grid-template-columns:1fr}}
+@media (max-width:1100px){.split,.cols,.c2{grid-template-columns:1fr}.cover{grid-template-columns:1fr 1fr}}
 @media (max-width:800px){.cover,.kpis{grid-template-columns:1fr}}
 .split:not(.solo) .x2{display:none}
 .split:not(.solo) .fp em{display:none}
